@@ -21,3 +21,5 @@ export const deleteSession = (id) => api.delete(`/sessions/${id}`);
 export const getTip = (lang = "en") => api.get("/ai/tip", { params: { lang } });
 
 export const getQuiz = (params) => api.get("/quiz/", { params, timeout: 60000 });
+export const saveQuizResult = (data) => api.post("/quiz/results", data);
+export const getQuizStats = () => api.get("/quiz/stats");

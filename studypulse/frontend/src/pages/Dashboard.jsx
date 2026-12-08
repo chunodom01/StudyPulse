@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import QuizProgress from "../components/QuizProgress";
 import { useAuth } from "../context/AuthContext";
 import {
   createSession,
@@ -158,6 +159,8 @@ export default function Dashboard() {
           {tip && <p className="tip">{tip}</p>}
         </div>
       </section>
+
+      <QuizProgress />
 
       <section className="card">
         <h2>Add a study session</h2>
