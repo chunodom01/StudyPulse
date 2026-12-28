@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from app.database import db
 from app.security import get_current_user
 from app.services.quiz import generate_quiz
-
+from app.ratelimit import limit
 router = APIRouter(prefix="/quiz", tags=["quiz"])
 
 SUBJECTS = {
@@ -39,7 +39,7 @@ async def get_quiz(
     count: Annotated[int, Query(ge=1, le=10)] = 5,
     lang: str = "en",
     topic: Annotated[str, Query(max_length=100)] = "",
-    user: dict = Depends(get_current_user),
+   user: dict = Depends(limit("quiz", 10, 3600)),
 ):
     if subject not in SUBJECTS:
         raise HTTPException(status_code=400, detail="Unknown subject")
